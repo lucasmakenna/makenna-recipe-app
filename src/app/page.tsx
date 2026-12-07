@@ -60,7 +60,7 @@ function HomeInner({ role }: { role: AccessRole }) {
 
   const filtered = useMemo(() => {
     if (!recipes) return [];
-    const norm = (s: string) => s.toLowerCase().replace(/['']/g, '');
+    const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['']/g, '');
     const q = norm(search.trim());
     const words = q ? q.split(/\s+/).filter(Boolean) : [];
     const matches = recipes.filter((r) => {
