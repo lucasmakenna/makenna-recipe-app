@@ -102,6 +102,15 @@ function AdminInner() {
           <h1 className="text-2xl font-bold text-ink-700">Recipe editor</h1>
           <div className="flex items-center gap-2">
             <button
+              onClick={runSeed}
+              disabled={seeding}
+              className="flex items-center gap-2 rounded-full border border-ink-200 px-4 py-2 text-sm font-semibold text-ink-600 hover:bg-white disabled:opacity-50"
+              title="Sync database with seed file"
+            >
+              {seeding ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
+              {seeding ? 'Syncing…' : 'Sync recipes'}
+            </button>
+            <button
               onClick={exportCsv}
               disabled={!recipes?.length}
               className="flex items-center gap-2 rounded-full border border-ink-200 px-4 py-2 text-sm font-semibold text-ink-600 hover:bg-white disabled:opacity-50"
@@ -114,16 +123,12 @@ function AdminInner() {
           </div>
         </div>
 
+        {seedMsg && <p className="mb-3 text-sm text-ink-500">{seedMsg}</p>}
         {recipes && recipes.length === 0 && (
           <div className="card mb-4 p-4">
             <p className="mb-2 text-sm text-ink-600">
-              No recipes in the database yet. Import the 387 recipes from the Mela export to get started.
+              No recipes in the database yet. Use the Sync button above to import from the seed file.
             </p>
-            <button onClick={runSeed} disabled={seeding} className="btn-cyan flex items-center gap-2">
-              {seeding ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
-              Import from Mela
-            </button>
-            {seedMsg && <p className="mt-2 text-sm text-ink-500">{seedMsg}</p>}
           </div>
         )}
 
