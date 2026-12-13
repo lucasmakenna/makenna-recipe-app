@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { notifyRecipeChange, backupRecipeToGitHub } from '@/lib/notify';
 
 function adminClient() {
   return createClient(
@@ -27,6 +28,8 @@ export async function POST(req: NextRequest) {
     .single();
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  void notifyRecipeChange('added', drink);
+  void backupRecipeToGitHub('upsert', { drink, category: category ?? '', recipe: recipe ?? '' });
   return NextResponse.json({ recipe: data });
 }
 
@@ -45,6 +48,8 @@ export async function PUT(req: NextRequest) {
     .single();
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  void notifyRecipeChange('updated', drink);
+  void backupRecipeToGitHub('upsert', { drink, category, recipe });
   return NextResponse.json({ recipe: data });
 }
 
@@ -73,7 +78,13 @@ export async function DELETE(req: NextRequest) {
   const id = searchParams.get('id');
   if (!id) return NextResponse.json({ error: 'Missing id' }, { status: 400 });
 
+  // Fetch the drink name before deleting so we can notify
+  const { data: row } = await adminClient().from('recipes').select('drink, category, recipe').eq('id', id).single();
   const { error } = await adminClient().from('recipes').delete().eq('id', id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (row) {
+    void notifyRecipeChange('deleted', row.drink);
+    void backupRecipeToGitHub('delete', row);
+  }
   return NextResponse.json({ ok: true });
 }
