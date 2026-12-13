@@ -3050,5 +3050,19 @@
     "category": "Food Menu",
     "mela_category": "Food Menu",
     "hidden": false
+  },
+  {
+    "drink": "Double Matcha Ceremonial (Hot)",
+    "recipe": "● Small (12 oz)\nIn a hot drink cup:\n2 pumps of vanilla syrup\nIn a measuring cup:\n2 oz of matcha concentrate\nMilk of Choice to 10 oz\nTransfer into steaming pitcher\nSteam to desired temperature\nPour steamed milk into hot drink cup\nMIX THOROUGHLY\nIn new measuring cup:\n2 oz Kona Cloud\n1 oz matcha concentrate\n1 pump of vanilla syrup\nMIX THOROUGHLY\nPour on top\n\n● Medium (16 oz)\nIn a hot drink cup:\n3 pumps of vanilla syrup\nIn a measuring cup:\n3 oz of matcha concentrate\nMilk of Choice to 12 oz\nTransfer into steaming pitcher\nSteam to desired temperature\nPour steamed milk into hot drink cup\nMIX THOROUGHLY\nIn new measuring cup:\n2 oz Kona Cloud\n1 oz matcha concentrate\n1 pump of vanilla syrup\nMIX THOROUGHLY\nPour on top\n\n● Large (20 oz)\nIn a hot drink cup:\n4 pumps of vanilla syrup\nIn a measuring cup:\n4 oz of matcha concentrate\nMilk of Choice to 14 oz\nTransfer into steaming pitcher\nSteam to desired temperature\nPour steamed milk into hot drink cup\nMIX THOROUGHLY\nIn new measuring cup:\n2 oz Kona Cloud\n1 oz matcha concentrate\n1 pump of vanilla syrup\nMIX THOROUGHLY\nPour on top",
+    "category": "Matcha",
+    "mela_category": "Matcha",
+    "hidden": false
+  },
+  {
+    "drink": "Double Matcha Ceremonial (Iced)",
+    "recipe": "● Small (12 oz)\nIn a measuring cup:\n2 oz of matcha concentrate\n2 pumps of vanilla syrup\nMilk of Choice to 8 oz\nMIX THOROUGHLY\nPour over ice\nIn new measuring cup:\n2 oz Kona Cloud\n1 oz matcha concentrate\n1 pump of vanilla syrup\nMIX THOROUGHLY\nPour on top\n\n● Medium (16 oz)\nIn a measuring cup:\n3 oz of matcha concentrate\n3 pumps of vanilla syrup\nMilk of Choice to 10 oz\nMIX THOROUGHLY\nPour over ice\nIn new measuring cup:\n2 oz Kona Cloud\n1 oz matcha concentrate\n1 pump of vanilla syrup\nMIX THOROUGHLY\nPour on top\n\n● Large (24 oz)\nIn a measuring cup:\n4 oz of matcha concentrate\n4 pumps of vanilla syrup\nMilk of Choice to 12 oz\nMIX THOROUGHLY\nPour over ice\nIn new measuring cup:\n2 oz Kona Cloud\n1 oz matcha concentrate\n1 pump of vanilla syrup\nMIX THOROUGHLY\nPour on top\n\n● X-tra Large (32 oz)\nIn a measuring cup:\n6 oz of matcha concentrate\n6 pumps of vanilla syrup\nMilk of Choice to 20 oz\nMIX THOROUGHLY\nPour over ice\nIn new measuring cup:\n4 oz Kona Cloud\n2 oz matcha concentrate\n2 pumps of vanilla syrup\nMIX THOROUGHLY\nPour on top",
+    "category": "Matcha",
+    "mela_category": "Matcha",
+    "hidden": false
   }
 ]
