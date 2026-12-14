@@ -5,10 +5,22 @@ const GITHUB_OWNER = 'lucasmakenna';
 const GITHUB_REPO = 'makenna-recipe-app';
 const SEED_PATH = 'src/data/recipes-seed.json';
 
-// Send email notification about a recipe change
-export async function notifyRecipeChange(action: 'added' | 'updated' | 'deleted', drinkName: string) {
+// Send email notification about a recipe change, including full recipe content as backup
+export async function notifyRecipeChange(
+  action: 'added' | 'updated' | 'deleted',
+  drinkName: string,
+  recipe?: { category: string; recipe: string },
+) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return;
+
+  const time = new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' });
+  const recipeHtml = recipe
+    ? `<hr style="margin:16px 0;border:none;border-top:1px solid #eee"/>
+       <p style="margin:4px 0"><strong>Category:</strong> ${recipe.category}</p>
+       <p style="margin:4px 0"><strong>Recipe:</strong></p>
+       <pre style="background:#f5f5f5;padding:12px;border-radius:6px;white-space:pre-wrap;font-size:13px">${recipe.recipe}</pre>`
+    : '';
 
   try {
     const resend = new Resend(key);
@@ -16,7 +28,7 @@ export async function notifyRecipeChange(action: 'added' | 'updated' | 'deleted'
       from: 'Makenna Recipe App <onboarding@resend.dev>',
       to: NOTIFY_EMAIL,
       subject: `Recipe ${action}: ${drinkName}`,
-      html: `<p>The recipe "<strong>${drinkName}</strong>" was <strong>${action}</strong> in the Makenna Recipe App.</p><p style="color:#888;font-size:12px;">Time: ${new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })} PT</p>`,
+      html: `<p>The recipe "<strong>${drinkName}</strong>" was <strong>${action}</strong> in the Makenna Recipe App.</p>${recipeHtml}<p style="color:#888;font-size:12px;margin-top:16px">Time: ${time} PT</p>`,
     });
   } catch (err) {
     console.error('Email notify failed:', err);

@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     .single();
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  void notifyRecipeChange('added', drink);
+  void notifyRecipeChange('added', drink, { category: category ?? '', recipe: recipe ?? '' });
   void backupRecipeToGitHub('upsert', { drink, category: category ?? '', recipe: recipe ?? '' });
   return NextResponse.json({ recipe: data });
 }
@@ -48,7 +48,7 @@ export async function PUT(req: NextRequest) {
     .single();
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  void notifyRecipeChange('updated', drink);
+  void notifyRecipeChange('updated', drink, { category, recipe });
   void backupRecipeToGitHub('upsert', { drink, category, recipe });
   return NextResponse.json({ recipe: data });
 }
@@ -83,7 +83,7 @@ export async function DELETE(req: NextRequest) {
   const { error } = await adminClient().from('recipes').delete().eq('id', id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   if (row) {
-    void notifyRecipeChange('deleted', row.drink);
+    void notifyRecipeChange('deleted', row.drink, { category: row.category, recipe: row.recipe });
     void backupRecipeToGitHub('delete', row);
   }
   return NextResponse.json({ ok: true });
