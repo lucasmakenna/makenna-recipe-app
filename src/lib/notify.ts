@@ -16,7 +16,7 @@ export async function notifyRecipeChange(action: 'added' | 'updated' | 'deleted'
       from: 'Makenna Recipe App <onboarding@resend.dev>',
       to: NOTIFY_EMAIL,
       subject: `Recipe ${action}: ${drinkName}`,
-      html: `<p>The recipe "<strong>${drinkName}</strong>" was <strong>${action}</strong> in the Makenna Recipe App.</p>`,
+      html: `<p>The recipe "<strong>${drinkName}</strong>" was <strong>${action}</strong> in the Makenna Recipe App.</p><p style="color:#888;font-size:12px;">Time: ${new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })} PT</p>`,
     });
   } catch (err) {
     console.error('Email notify failed:', err);
